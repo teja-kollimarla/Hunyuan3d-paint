@@ -188,6 +188,7 @@ class SerializedAttention(PointModule):
                 upcast_softmax is False
             ), "Set upcast_softmax to False when enable Flash Attention"
             assert flash_attn is not None, "Make sure flash_attn is installed."
+
             self.patch_size = patch_size
             self.attn_drop = attn_drop
         else:
@@ -370,7 +371,7 @@ class Block(PointModule):
         order_index=0,
         cpe_indice_key=None,
         enable_rpe=False,
-        enable_flash=True,
+        enable_flash=False,
         upcast_attention=True,
         upcast_softmax=True,
     ):
@@ -856,7 +857,7 @@ def load(
         return ckpt
 
     # 关闭flash attention
-    # ckpt["config"]['enable_flash'] = False
+    ckpt["config"]['enable_flash'] = False
 
     model = PointTransformerV3(**ckpt["config"])
     model.load_state_dict(ckpt["state_dict"])
@@ -868,7 +869,9 @@ def load(
 def load_by_config(config_path: str):
     with open(config_path, "r") as f:
         config = json.load(f)
+    config['enable_flash'] = False
     model = PointTransformerV3(**config)
+    
     n_parameters = sum(p.numel() for p in model.parameters() if p.requires_grad)
     print(f"Model params: {n_parameters / 1e6:.2f}M {n_parameters}")
     return model

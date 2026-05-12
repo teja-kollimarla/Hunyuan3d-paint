@@ -443,7 +443,7 @@ def mesh_sam(
             mesh = clean_mesh(mesh)
         mesh = trimesh.Trimesh(vertices=mesh.vertices, faces=mesh.faces, process=False)
     if show_info:
-        print(f"点数：{mesh.vertices.shape[0]} 面片数：{mesh.faces.shape[0]}")
+        print(f"Points：{mesh.vertices.shape[0]} 面片数：{mesh.faces.shape[0]}")
 
     point_num = 100000
     prompt_num = 400
@@ -456,7 +456,7 @@ def mesh_sam(
         # _points = _points + np.random.normal(0, 1, size=_points.shape) * 0.01
         # normals = normals * 0. # debug no normal
     if show_info:
-        print(f"点数：{point_num} 面片数：{mesh.faces.shape[0]}")
+        print(f"Points：{point_num} 面片数：{mesh.faces.shape[0]}")
 
     with Timer("获取特征"):
         _feats = get_feat(model, _points, normals)
@@ -748,7 +748,7 @@ class AutoMask:
     ):
         """
         ckpt_path: str, 模型路径
-        point_num: int, 采样点数量
+        point_num: int, 采样Points量
         prompt_num: int, 提示数量
         threshold: float, 阈值
         post_process: bool, 是否后处理
